@@ -2,6 +2,29 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<!-- Controlli di ingombro: idea e schema da room-layout-planner di pshkrh, https://github.com/pshkrh/room-layout-planner
+MIT License
+
+Copyright (c) 2026 Pushkar Kurhekar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <meta name="robots" content="noindex,nofollow">
 <!-- Basato su floorplan-3d di wy51ai, https://github.com/wy51ai/floorplan-3d
 MIT License
@@ -35,7 +58,7 @@ SOFTWARE.
 <style>
 :root{
   --bg:#f3efe7; --paper:#f7f4ee; --panel:#fffdf9; --line:#e3dccf; --ink:#2b2824; --muted:#8a8174;
-  --accent:#b5653a; --accent-soft:#f3e3d8; --teal:#2f5d62;
+  --accent:#0d4a5a; --accent-soft:#f3e3d8; --teal:#2f5d62;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none;touch-action:manipulation;
@@ -58,7 +81,7 @@ header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 1
 .btn.chip.on{background:var(--accent-soft);color:var(--accent)}
 #langSel .btn{min-width:32px;font-weight:500}
 .btn.primary{background:var(--accent);color:#fff}
-.btn.primary:hover{background:#9f5530}
+.btn.primary:hover{background:#0a3845}
 .btn.danger{color:#b3372a}
 .spacer{flex:1}
 aside{background:var(--panel);overflow:auto;border-right:1px solid var(--line)}
@@ -85,7 +108,7 @@ main{position:relative;overflow:hidden;background:var(--paper)}
 #plan.tool-demolish .wall:hover{fill:#d9894f}
 #plan.tool-select .room:hover{opacity:.82}
 #plan .furn{cursor:move}
-@media (hover:hover){#plan .furn:hover{filter:drop-shadow(0 0 2px rgba(181,101,58,.7))}}
+@media (hover:hover){#plan .furn:hover{filter:drop-shadow(0 0 2px rgba(13,74,90,.7))}}
 [data-handle]{cursor:pointer}
 [data-handle=size]{cursor:nwse-resize}
 .scalebar{position:absolute;left:14px;bottom:12px;background:rgba(255,253,249,.92);border:1px solid var(--line);
@@ -137,7 +160,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;background:#f2ece2;border:1px solid v
 .seg .btn{position:relative;z-index:1;width:82px;transition:color .45s}
 .seg .btn:hover{background:transparent}
 .seg .pill{position:absolute;left:3px;top:3px;bottom:3px;width:82px;border-radius:6px;background:var(--accent);
-  box-shadow:0 2px 6px rgba(181,101,58,.35);transition:transform .5s cubic-bezier(.65,0,.35,1)}
+  box-shadow:0 2px 6px rgba(13,74,90,.35);transition:transform .5s cubic-bezier(.65,0,.35,1)}
 .seg .btn[data-view="2d"],body.m3d .seg .btn[data-view="3d"]{color:#fff}
 body.m3d .seg .btn[data-view="2d"]{color:var(--ink)}
 body.m3d .seg .pill{transform:translateX(84px)}
@@ -243,6 +266,8 @@ main.drawer-panel #fab{opacity:0;visibility:hidden}
 #fab .pal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 2px 2px}
 #fab .pal button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.25);padding:0;cursor:pointer}
 #fab .pal button.on{outline:2px solid var(--accent);outline-offset:2px}
+#fab .nomeLibero{order:-1;flex-basis:100%;box-sizing:border-box;margin:2px 2px 4px;padding:6px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff}
+#fab .nomeLibero + .name{display:none}
 #fab .dim{display:flex;align-items:center;gap:3px;margin:0 3px;white-space:nowrap}
 #fab .dim input{width:58px;padding:5px 4px;border:1px solid var(--line);border-radius:7px;background:#fff;text-align:right}
 #barMisure{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;display:none;gap:6px;align-items:center;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap}
@@ -263,7 +288,230 @@ body.cammina header,body.cammina footer{display:none!important}
 #sceltaStanza .btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex:none}
 #sceltaStanza small{color:var(--muted)}
 #sceltaNo{justify-content:center!important}
-</style>
+:root{--i-divano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2'/%3E%3C/svg%3E");--i-cursori:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0'/%3E%3C/svg%3E");--i-cammina:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 4.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M12.5 8.5l-3 2-1 3M12.5 8.5l-1 5 3 3 1 4.5M11.5 13.5l-1.5 3.5-3 3M12.5 8.5l2.5 3 3 1'/%3E%3C/svg%3E");--i-freccia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l14 6.5-6 2-2.2 6z'/%3E%3C/svg%3E");--i-righello:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 16.5L16.5 3 21 7.5 7.5 21zM7 12.5l2 2M10 9.5l2 2M13 6.5l2 2'/%3E%3C/svg%3E");--i-adatta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H6a2 2 0 0 0-2 2v2M16 4h2a2 2 0 0 1 2 2v2M8 20H6a2 2 0 0 1-2-2v-2M16 20h2a2 2 0 0 0 2-2v-2M9 9h6v6H9z'/%3E%3C/svg%3E");--i-annulla:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E");--i-ripristina:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13'/%3E%3C/svg%3E");--i-cestino:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E");--i-schermo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6'/%3E%3C/svg%3E");--i-cubo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5'/%3E%3C/svg%3E");--i-giu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");--i-ruotasx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5v5h5M4.6 10A8 8 0 1 1 5 15'/%3E%3C/svg%3E");--i-ruotadx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 5v5h-5M19.4 10A8 8 0 1 0 19 15'/%3E%3C/svg%3E");--i-duplica:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h11v11H9zM5 15H4V4h11v1'/%3E%3C/svg%3E");--i-fatto:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+/* Veste grafica di «Arreda la casa» [Camillo, 17/11/2026]. motore.py la mette per ultima nello <style>:
+   vince sulle regole dell'originale a parita' di selettore. Le icone (--i-*) le genera motore.py. Solo aspetto:
+   nessun bottone tolto, salvo sul telefono − e + dello zoom (li' si pizzica). */
+:root{
+  /* colori del sito [Camillo, 17/11/2026]: blu Ionio su calce; la terracotta di prima non gli piaceva */
+  --bg:#f1f2ef; --paper:#ffffff; --panel:#ffffff; --line:#e4e6e2; --ink:#1c2226; --muted:#66707a;
+  --accent:#0d4a5a; --accent-su:#16606f; --accent-giu:#0a3845; --accent-ink:#0d4a5a; --accent-soft:#dbeaed; --track:#eef0ec;
+  --accent-ombra:rgba(13,74,90,.3);
+  --sh1:0 1px 2px rgba(40,30,20,.06); --sh2:0 1px 2px rgba(40,30,20,.05),0 10px 28px rgba(40,30,20,.08);
+  --sh3:0 2px 6px rgba(40,30,20,.08),0 18px 48px rgba(40,30,20,.18);
+  --ui:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html,body{font:13.5px/1.5 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}   /* .btn ha un display suo: senza questa riga l'attributo hidden non nasconde piu' */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+aside{scrollbar-width:thin;scrollbar-color:#cfd4cf transparent}
+
+/* ---------- bottoni ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px;border-radius:9px;font-weight:500;
+  line-height:1.3;transition:background .15s,color .15s,box-shadow .15s,transform .1s}
+.btn:hover{background:rgba(43,40,36,.06)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.38;cursor:default;pointer-events:none}
+.grp{gap:2px;padding:3px;border:0;border-radius:12px;background:var(--track)}
+.btn.on,.btn.chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(40,30,20,.14),0 0 0 1px rgba(40,30,20,.04)}
+.btn.chip.on{color:var(--accent-ink)}
+.btn.primary{background:linear-gradient(180deg,var(--accent-su),var(--accent-giu));color:#fff;font-weight:600;padding:8px 15px;border-radius:11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px var(--accent-ombra)}
+.btn.primary:hover{background:linear-gradient(180deg,#125565,#082e39)}
+.btn.danger{color:#b3372a}
+.btn.danger:hover{background:rgba(179,55,42,.08)}
+#zoomOut,#zoomIn{font-size:16px;line-height:1;min-width:32px}
+
+/* icone: maschera colorata col colore del testo, cosi' seguono acceso/spento */
+#tgLib::before,#tgPanel::before,#vaiCammina::before,[data-tool="select"]::before,[data-tool="measure"]::before,#fit::before,
+#undo::before,#redo::before,#clearAll::before,#fullscreen::before,[data-mode="orbit"]::before,[data-mode="walk"]::before,
+.menu summary::after,#fab [data-a="rotL"]::before,#fab [data-a="rotR"]::before,#fab [data-a="dup"]::before,
+#fab [data-a="del"]::before,#fab [data-a="done"]::before{content:"";width:16px;height:16px;flex:none;background:currentColor;
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#tgLib::before{--i:var(--i-divano)}
+#tgPanel::before{--i:var(--i-cursori)}
+#vaiCammina::before,[data-mode="walk"]::before{--i:var(--i-cammina)}
+[data-tool="select"]::before{--i:var(--i-freccia)}
+[data-tool="measure"]::before{--i:var(--i-righello)}
+#fit::before{--i:var(--i-adatta)}
+#undo::before{--i:var(--i-annulla)}
+#redo::before{--i:var(--i-ripristina)}
+#clearAll::before,#fab [data-a="del"]::before{--i:var(--i-cestino)}
+#fullscreen::before{--i:var(--i-schermo)}
+[data-mode="orbit"]::before{--i:var(--i-cubo)}
+.menu summary::after{--i:var(--i-giu);width:12px;height:12px;opacity:.6}
+#fab [data-a="rotL"]::before{--i:var(--i-ruotasx)}
+#fab [data-a="rotR"]::before{--i:var(--i-ruotadx)}
+#fab [data-a="dup"]::before{--i:var(--i-duplica)}
+#fab [data-a="done"]::before{--i:var(--i-fatto)}
+#fab [data-a="rotL"],#fab [data-a="rotR"],#fab [data-a="dup"],#fab [data-a="del"],#fab [data-a="done"]{font-size:0;gap:0;min-width:36px;padding:7px 8px}
+#fab [data-a="rotL"]::before,#fab [data-a="rotR"]::before,#fab [data-a="dup"]::before,#fab [data-a="del"]::before,#fab [data-a="done"]::before{width:18px;height:18px}
+#fab [data-a="done"]{background:var(--ink);color:#fff}
+#fab [data-a="done"]:hover{background:#000}
+
+/* ---------- testata su due righe: sopra casa e vista, sotto gli strumenti ---------- */
+header{gap:0 10px;padding:6px 14px;background:var(--panel)}
+header>*{order:2;margin:4px 0}
+header::before{content:"";flex-basis:100%;height:0;order:1;margin:0}
+#paneBtns,.brand,#viewSeg,#vaiCammina,header>.spacer,#fullscreen,details.menu,#langSel{order:0}
+.brand{margin:4px 10px 4px 4px}
+.brand b{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.brand span{font-size:12px}
+.seg{--sw:84px;padding:3px}
+.seg .btn,.seg .pill{width:var(--sw)}
+.seg .btn{font-weight:600}
+.seg .pill{border-radius:9px;background:linear-gradient(180deg,var(--accent-su),var(--accent-giu));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 8px var(--accent-ombra)}
+body.m3d .seg .pill{transform:translateX(calc(var(--sw) + 2px))}
+#fullscreen,.menu summary{border:1px solid var(--line)!important;background:#fff!important;border-radius:11px;padding:7px 12px;box-shadow:var(--sh1)}
+#fullscreen:hover,.menu summary:hover{background:#f4f6f3!important}
+.menu-pop{border-radius:14px;padding:6px;min-width:190px;box-shadow:var(--sh3)}
+.menu-pop .btn{justify-content:flex-start;padding:8px 12px}
+.range{font-weight:500}
+
+/* ---------- colonna dei mobili ---------- */
+.lib h4{padding:16px 16px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.lib-grid{gap:8px;padding:0 12px 8px}
+.item{gap:3px;padding:12px 6px 10px;border-radius:14px;background:linear-gradient(180deg,#fff,#fafbf9);box-shadow:var(--sh1);
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+@media (hover:hover){.item:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(40,30,20,.1)}}
+.item b{font-weight:600;font-size:12.5px;line-height:1.25;text-align:center}
+.item small{font-variant-numeric:tabular-nums}
+.hint{padding:12px 16px 18px;line-height:1.55}
+#roomList{gap:6px;padding:0 12px 8px}
+#roomList button{border-radius:12px;padding:8px 10px;box-shadow:var(--sh1);transition:background .15s,border-color .15s}
+#roomList button:hover{background:#f4f6f3;border-color:var(--accent)}
+#roomList button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+
+/* ---------- pannello delle proprieta' ---------- */
+#panel section{padding:18px}
+#panel h3{font-size:14px;font-weight:650;margin-bottom:12px}
+.form{gap:10px}
+.form input,.form select{border-radius:10px;padding:7px 10px;transition:border-color .15s,box-shadow .15s}
+.form input:focus,.form select:focus,#fab .dim input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form input[type=color]{padding:3px;height:34px}
+.actions{gap:8px;margin-top:12px}
+.actions .btn{border-radius:10px;padding:7px 12px;box-shadow:var(--sh1)}
+.actions .btn:hover{background:#f4f6f3}
+.stats{gap:10px}
+.stats div{border-radius:14px;padding:12px;background:var(--track)}
+.big{font-size:23px;font-weight:700;letter-spacing:-.02em}
+.mats{gap:8px}
+.mat{border-radius:12px;padding:8px;gap:10px;transition:border-color .15s,box-shadow .15s}
+.mat:hover{border-color:var(--accent)}
+.mat.on{box-shadow:0 0 0 3px var(--accent-soft)}
+.mat i{width:30px;height:30px;border-radius:8px}
+td{border-bottom:1px solid #eceeea}
+kbd{border-radius:6px;padding:1px 6px;background:var(--track)}
+
+/* ---------- area di lavoro e cose che galleggiano ---------- */
+main{background:#fff}
+/* ombra sotto la casa, solo dove c'e' il mouse: sul telefono peserebbe a ogni spostamento */
+@media (hover:hover){#gRooms{filter:drop-shadow(0 14px 22px rgba(13,40,50,.16))}}
+.scalebar{left:16px;bottom:16px;border-radius:12px;padding:7px 12px;background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh1);font-weight:500}
+.modehint,#hint3d{top:14px;padding:7px 16px;border-radius:999px;background:rgba(33,30,26,.78);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#toast{bottom:176px;padding:10px 18px;border-radius:14px;background:rgba(33,30,26,.92);box-shadow:var(--sh3);font-weight:500;max-width:calc(100vw - 32px);text-align:center}
+#fab{left:12px;right:12px;margin:0 auto;width:fit-content;max-width:min(560px,calc(100% - 24px));transform:translateY(12px);bottom:18px;gap:5px;padding:8px;border-radius:18px;background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--sh3)}
+#fab.show{transform:none}
+#fab .name{font-weight:650}
+#fab .dim{color:var(--muted);font-weight:500}
+#fab .dim input{border-radius:9px;color:var(--ink);font-variant-numeric:tabular-nums}
+#fab .pal{gap:8px;padding:8px 4px 4px}
+#fab .pal button{border:1px solid rgba(0,0,0,.18);transition:transform .12s}
+#fab .pal button:hover{transform:scale(1.12)}
+#fab .pal button.on{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+#barMisure{top:14px;padding:6px 8px 6px 14px;border-radius:14px;background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--sh2);font-weight:500}
+#miniMappa{border-radius:14px;padding:8px;background:rgba(255,255,255,.9);box-shadow:var(--sh3)}
+#sceltaStanza,#walkOverlay{background:rgba(33,30,26,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#sceltaStanza>div,#walkOverlay>div{border-radius:22px;padding:22px;box-shadow:var(--sh3)}
+#sceltaStanza>div{gap:8px;width:340px}
+#sceltaStanza h3,#walkOverlay h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+#sceltaStanza .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:600}
+#sceltaStanza .btn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+#sceltaStanza small{font-weight:500;font-variant-numeric:tabular-nums}
+#sceltaStanza>div{padding-bottom:0}
+#sceltaNo{position:sticky;bottom:0;border:0!important;border-radius:0!important;background:var(--panel)!important;color:var(--muted);font-weight:500!important;padding:14px!important;margin-top:-2px}
+footer{font-size:12px}
+
+/* schermi tattili: i bottoni restano grandi come nell'originale */
+@media (pointer:coarse){
+  .btn{padding:8px 12px;min-height:38px}
+  .actions .btn,#fab .btn{min-height:42px;padding:9px 14px}
+  .menu summary{padding:9px 14px} .menu-pop .btn{padding:11px 14px}
+  .seg{--sw:92px}
+  body{font-size:14px}
+  .form input[type=color]{height:40px}
+  .mat{padding:9px 8px}
+  #fab{max-width:min(700px,calc(100% - 24px))}
+  #toast{bottom:190px}
+}
+
+/* ---------- PC: testata, colonne e area di lavoro diventano schede staccate ---------- */
+@media (min-width:1101px){
+  body{background:var(--bg)}
+  .app{grid-template-columns:260px minmax(0,1fr) 324px;padding:12px 12px 0}
+  .app.hide-lib{grid-template-columns:0 minmax(0,1fr) 324px}
+  .app.hide-panel{grid-template-columns:260px minmax(0,1fr) 0}
+  .app.hide-lib.hide-panel{grid-template-columns:0 minmax(0,1fr) 0}
+  header,aside,main{border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1)}
+  header{margin-bottom:12px;padding:6px 12px}
+  aside.lib{margin-right:12px}
+  aside.right{margin-left:12px;border-left:1px solid var(--line)}
+  .app.hide-lib aside.lib,.app.hide-panel aside.right{margin:0;border:0;box-shadow:none}
+  aside.lib>div{min-width:232px} #panel{min-width:296px}
+  footer{background:transparent;border:0;padding:0 6px}
+}
+
+/* ---------- tablet e telefono ---------- */
+@media (min-width:701px){#barMisure{left:auto;right:14px;transform:none}}   /* a destra: al centro copriva il suggerimento */
+@media (max-width:1100px){
+  header::before{display:none}
+  header>.spacer,#fullscreen,details.menu{order:3}
+  .brand{min-width:0;flex:0 1 auto} .brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  aside.open{box-shadow:var(--sh3)}
+  aside.lib{border-radius:0 18px 18px 0} aside.right{border-radius:18px 0 0 18px}
+}
+@media (max-width:700px){
+  header{padding:5px 8px;gap:0 6px}
+  header>*{margin:3px 0}
+  .seg{--sw:58px}
+  body{font-size:13.5px}   /* a 14 la testata va su tre righe */
+  .btn{padding:7px 10px;min-height:38px}
+  #tgPanel,#fit,#undo,#redo,#clearAll{font-size:0;gap:0;min-width:38px;padding-left:8px;padding-right:8px}
+  #tgPanel::before,#fit::before,#undo::before,#redo::before,#clearAll::before{width:18px;height:18px}
+  #zoomOut,#zoomIn{display:none}
+  #vaiCammina{padding:7px 12px}
+  #toast{bottom:140px}
+  #fab{left:4px;right:4px;bottom:6px;padding:5px;max-width:calc(100vw - 8px)}   /* larga quanto lo schermo, voluto */
+  #fab{border-radius:16px;gap:2px}
+  #fab [data-a="rotL"],#fab [data-a="rotR"],#fab [data-a="dup"],#fab [data-a="del"],#fab [data-a="done"]{min-width:34px}
+  #sceltaStanza>div{width:100%}
+}
+/* telefoni stretti (360 px): Seleziona e Misura restano come icone, il resto si stringe per stare su due righe */
+@media (max-width:380px){
+  header{padding:5px 6px;gap:0 5px}
+  .seg{--sw:50px}
+  .btn{padding:7px 8px}
+  #tgPanel{min-width:34px;padding-left:6px;padding-right:6px}
+  #vaiCammina{padding:7px 10px}
+  [data-tool="select"],[data-tool="measure"]{font-size:0;gap:0;min-width:38px}
+  [data-tool="select"]::before,[data-tool="measure"]::before{width:18px;height:18px}
+}
+/* Misure automatiche delle stanze: bottone sopra la pianta, anche sul telefono (dove gli interruttori dei livelli non ci sono) */
+#autoMis{position:absolute;right:14px;bottom:14px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);
+  color:var(--accent-ink);font-weight:600;box-shadow:var(--sh2);border:1px solid rgba(13,74,90,.18)}
+#autoMis.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* Controlli di ingombro: una riga sopra la pianta e sopra il 3D, sotto il suggerimento. Avvisa, non blocca; toccata,
+   seleziona il prossimo mobile da controllare (1/12/2026). Ambra = porta o passaggio stretto; rosso = sovrapposto o dentro un muro. */
+#barUrti{position:absolute;top:58px;left:12px;right:12px;margin:0 auto;z-index:4;display:none;cursor:pointer;box-sizing:border-box;
+  width:fit-content;max-width:calc(100% - 24px);padding:7px 14px;   /* centrata coi margini: il transform lo usa l'animazione di .only2d */border-radius:14px;text-align:center;font-weight:600;line-height:1.3;overflow-wrap:anywhere;
+  background:#fff4de;color:#6b3f00;border:1px solid #b26a00;box-shadow:var(--sh2)}
+#barUrti.show{display:block}
+#barUrti.grave{background:#fdecea;color:#8e1c1c;border-color:#c62828}
+@media (max-width:700px){#barUrti{top:54px;font-size:12.5px;padding:6px 10px}body.m3d #barUrti{top:76px}}   /* in 3D il suggerimento va su due righe */</style>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -284,7 +532,7 @@ body.cammina header,body.cammina footer{display:none!important}
       <button class="btn" data-view="2d" data-en="2D Plan">2D 平面</button>
       <button class="btn" data-view="3d" data-en="3D Scene">3D 场景</button>
     </div>
-    <button class="btn primary only2d" id="vaiCammina">🚶 Cammina</button>
+    <button class="btn primary only2d" id="vaiCammina">Cammina</button>
     <div class="grp only2d" id="tools">
       <button class="btn on" data-tool="select" title="选择 / 移动 (V)" data-en-title="Select / Move (V)" data-en="Select">选择</button>
       <button class="btn" data-tool="measure" title="测量 (M)" data-en-title="Measure (M)" data-en="Measure">测量</button>
@@ -334,7 +582,7 @@ body.cammina header,body.cammina footer{display:none!important}
       <button class="btn chip" data-lang="zht" title="繁體中文">繁</button>
       <button class="btn chip" data-lang="en" title="English">EN</button>
     </div>
-    <button class="btn" id="fullscreen" title="全屏 (Shift+F)" style="border:1px solid var(--line);background:#fff" data-en="⛶ Fullscreen">⛶ Schermo intero</button>
+    <button class="btn" id="fullscreen" title="全屏 (Shift+F)" style="border:1px solid var(--line);background:#fff" data-en="⛶ Fullscreen">Schermo intero</button>
     <details class="menu"><summary class="btn" data-en="File ▾">文件 ▾</summary>
       <div class="menu-pop">
         <button class="btn" id="exportPng" data-en="Export image">导出图片</button>
@@ -354,15 +602,17 @@ body.cammina header,body.cammina footer{display:none!important}
   </aside>
 
   <main id="stage">
-    <svg id="plan" class="tool-select" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <svg id="plan" class="tool-select" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif">
       <defs id="defs"></defs>
       <g id="gGrid"></g>
       <g id="gZona" pointer-events="none"></g>
       <g id="gRooms"></g>
       <g id="gFurn"></g>
+      <g id="gUrti" pointer-events="none"></g>
       <g id="gWalls"></g>
       <g id="gOpen"></g>
       <g id="gLabels" pointer-events="none"></g>
+      <g id="gAuto" pointer-events="none"></g>
       <g id="gDims" pointer-events="none"></g>
       <g id="gMeasure" pointer-events="none"></g>
       <g id="gSel"></g>
@@ -381,7 +631,9 @@ body.cammina header,body.cammina footer{display:none!important}
     </div>
     <div class="scalebar" id="scalebar"><span id="sbText">1 m</span><div class="bar" id="sbBar"></div></div>
     <div class="modehint" id="modehint"></div>
+    <div id="barUrti" role="status"></div>
     <div id="barMisure" class="only2d"></div>
+    <button class="btn only2d" id="autoMis" aria-pressed="false">Misure stanze</button>
     <div id="fab"></div>
   </main>
 
@@ -406,7 +658,7 @@ let LANG = (() => { try { const l = localStorage.getItem(LANG_KEY); return 'en';
 const S2T_PHRASES = [['布置','佈置'],['布局','佈局'],['台面','檯面'],['复制','複製']];
 const S2T = new Map(('与與两兩个個为為书書于於仅僅从從价價会會传傳体體余餘侧側倾傾储儲儿兒关關内內写寫净淨准準击擊则則刚剛删刪制製办辦动動势勢区區单單占佔卧臥卫衛厅廳历歷压壓厨廚双雙发發变變叶葉后後吗嗎听聽启啟哑啞围圍图圖圆圓场場坐座块塊垫墊墙牆处處备備复復头頭妆妝婴嬰实實宽寬对對导導层層屉屜属屬岛島带帶干乾并並库庫应應开開当當径徑态態总總悬懸懒懶户戶护護拟擬择擇挂掛挡擋挤擠损損换換据據摆擺摇搖撑撐数數无無时時显顯暂暫机機杂雜杆桿条條来來松鬆构構柜櫃标標栈棧栏欄样樣梁樑棱稜椭橢横橫橱櫥气氣没沒注註浅淺测測浏瀏游遊滚滾满滿灯燈灵靈点點热熱状狀独獨环環现現电電画畫监監盖蓋盘盤砖磚确確离離积積称稱竖豎筑築签籤类類约約级級线線结結绕繞绘繪给給统統继繼绿綠缀綴编編缝縫缩縮网網联聯脚腳获獲虚虛装裝见見视視览覽触觸计計认認让讓议議记記设設识識译譯该該语語请請读讀调調负負败敗质質贴貼赶趕转轉轮輪软軟轴軸轻輕载載较較辅輔辑輯边邊过過这這进進远遠适適选選邻鄰里裡针針钢鋼钮鈕铰鉸铺鋪销銷锁鎖键鍵镜鏡长長门門闭閉闲閒间間阅閱阳陽阴陰阶階随隨隐隱静靜页頁顶頂项項顺順颜顏飘飄飞飛马馬鸟鳥齐齊龙龍').match(/../gu).map(p => [...p]));
 const s2t = s => S2T_PHRASES.reduce((a, [f, t]) => a.replaceAll(f, t), s).replace(/[\u3400-\u9fff]/g, c => S2T.get(c) || c);
-const IT = {"* Bay windows are excluded; areas use net inner wall dimensions":"* Superfici calcolate all'interno dei muri, esterni esclusi. Misure indicative.","1 finger orbits · 2 fingers zoom / pan · select furniture to drag it · tap doors to open":"1 dito ruota · 2 dita zoom e spostamento · seleziona un mobile per trascinarlo · tocca le porte per aprirle","1 finger orbits · 2 fingers zoom / pan · tap furniture or floor to edit · tap doors to open":"1 dito ruota · 2 dita zoom e spostamento · tocca mobili o pavimento per modificarli · tocca le porte per aprirle","2D Plan":"Pianta","3BR 2LR 2BA · Interior Design":"Attico con terrazzo a Lecce","3D Scene":"3D","3D engine is still loading or failed to load (three.js needs a network connection)":"Il 3D si sta caricando o non si è caricato: serve la connessione","3D stays in sync with the plan · panel edits apply instantly · T for 2D":"Il 3D segue la pianta · T per tornare alla pianta","<kbd>E</kbd> opens the door ahead · <kbd>Esc</kbd> pauses":"<kbd>E</kbd> apre la porta davanti · <kbd>Esc</kbd> mette in pausa","<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move · mouse looks · <kbd>Shift</kbd> runs":"<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> per muoversi · il mouse guarda · <kbd>Shift</kbd> corre","Bring to front":"Porta davanti","Center":"Centra","Clear":"Svuota","Clear layout":"Svuota","Clear measures":"Cancella misure","Click to add, or drag onto the plan":"Clicca per aggiungere, o trascina sulla pianta","Click to start at the front door":"Clicca per riprendere","Click to view / change flooring":"Clicca per vedere o cambiare il pavimento","Click two points (or drag) to measure · snaps to walls · Shift locks horizontal/vertical · Esc cancels":"Clicca due punti o trascina per misurare · si aggancia ai muri · Esc annulla","Color":"Colore","Could not enter fullscreen":"Schermo intero non disponibile","Cut walls":"Muri tagliati","Delete":"Elimina","Depth":"Profondità","Dims":"Misure","Done":"Fatto","Drag furniture onto the plan · scroll to zoom · drag empty space to pan · T for 3D":"Trascina i mobili sulla pianta · rotella per lo zoom · trascina il vuoto per spostarti · T per il 3D","Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With \"Wall snap\" on, items snap flush to nearby walls.":"Trascina per spostare, il punto in alto per ruotare. Le misure si cambiano dalla barra in basso. Con «Aggancia ai muri» i mobili si accostano alle pareti.","Drag to resize":"Trascina per ridimensionare","Drag to rotate (Shift for free angle)":"Trascina per ruotare (Shift: angolo libero)","Drop it on the floor":"Lascialo sul pavimento","Duplicate":"Duplica","Entry":"Ingresso","Exit fullscreen":"Esci da schermo intero","Exit walk":"Esci dalla camminata","Export image":"Salva immagine","Export plan JSON":"Salva il progetto","File ▾":"File ▾","Fit":"Adatta","Fit to window (F)":"Adatta alla finestra (F)","Floor / Properties":"Pavimento / Proprietà","Floor Plan Designer":"Attico con terrazzo a Lecce","Floor area":"Superficie","Flooring":"Pavimento","Flooring Estimate":"Pavimenti","Footprint":"Ingombro","Full walls":"Muri interi","Fullscreen":"Schermo intero","⛶ Fullscreen":"⛶ Schermo intero","Fullscreen is not supported here — in Safari, use \"Add to Home Screen\" to open it fullscreen":"Schermo intero non disponibile su questo browser","Furniture":"Mobili","Furniture in room":"Mobili nella stanza","Grid":"Griglia","Hide library ( [ )":"Nascondi mobili ( [ )","Hide properties ( ] )":"Nascondi proprietà ( ] )","Hold and drag a line, or tap two points · snaps to walls · tap \"Select\" to exit":"Tieni premuto e trascina, o tocca due punti · tocca «Seleziona» per uscire","Import plan":"Apri un progetto","Invalid file format":"File non valido","Iso":"Prospettiva","Joystick moves · drag on screen to look":"Tocca il pavimento per andarci · joystick: su e giù cammini, ai lati giri · trascina per guardare","Joystick moves · drag to look · tap doors to open":"Tocca il pavimento per andarci · joystick: su e giù cammini, ai lati giri · trascina per guardare","Labels":"Nomi","Layout cleared — Undo to restore":"Mobili tolti: con Annulla li ripristini","Left-drag orbits · right-drag pans · scroll zooms · select furniture to drag it · click doors to open":"Sinistro ruota · destro sposta · rotella zoom · seleziona un mobile per trascinarlo · clicca le porte per aprirle","Measure":"Misura","Measure (M)":"Misura (M)","Name":"Nome","Net floor area":"Superficie interna","Night":"Sera","None":"Nessuno","Nothing to undo":"Niente da annullare","Orbit":"Panoramica","Perimeter":"Perimetro","Plan Stats":"Riepilogo","Plan imported":"Progetto aperto","Properties":"Proprietà","Properties ◨":"Proprietà ◨","Redo":"Ripristina","Redo (Ctrl+Shift+Z)":"Ripristina (Ctrl+Shift+Z)","Remove all furniture and appliances (undoable)":"Togli tutti i mobili (si può annullare)","Reset to default":"Ricomincia","Reset to the default design? (undoable)":"Ricominciare da capo? (si può annullare)","Room":"Stanza","Room Areas":"Superfici delle stanze","Rooms":"Stanze","Rooms · click to fly there":"Stanze · clicca per andarci","Rotate":"Ruota","Rotate 90°":"Ruota 90°","Rotation":"Rotazione","Scale":"Scala","Select":"Seleziona","Select / Move (V)":"Seleziona / sposta (V)","Send to back":"Porta dietro","Show library ( [ )":"Mostra mobili ( [ )","Show properties ( ] )":"Mostra proprietà ( ] )","Snap furniture to walls while dragging":"Accosta i mobili ai muri mentre li trascini","Sun":"Sole","Switch 2D / 3D (T)":"Passa da pianta a 3D (T)","Tap doors to open · \"Exit walk\" returns to orbit":"«Esci dalla camminata» per tornare","Tap or drag from the library · 1 finger pans · pinch zooms · bottom bar rotates / duplicates / deletes":"Tocca o trascina dai mobili · 1 dito sposta · pizzica per lo zoom · la barra in basso ruota, duplica, elimina","Tap to start at the front door":"Tocca per riprendere","There is no furniture to clear":"Non ci sono mobili da togliere","Top":"Dall'alto","Undo":"Annulla","Undo (Ctrl+Z)":"Annulla (Ctrl+Z)","WASD moves · mouse looks · Shift runs · E opens doors · Esc pauses":"WASD per muoversi · il mouse guarda · Shift corre · E apre le porte · Esc mette in pausa","Walk":"Cammina","Walk mode":"Camminata","Wall snap":"Aggancia ai muri","Whole home":"Tutta la casa","Width":"Larghezza","Zoom in":"Ingrandisci","Zoom out":"Rimpicciolisci","floor-plan-design":"prova-mobili","incl. 5% waste":"","← Back":"← Indietro","← Back to overview":"← Torna al riepilogo","◧ Library":"◧ Mobili","Master Bedroom":"Camera","Oak Flooring":"Parquet rovere","Walnut Flooring":"Parquet noce","800 Tile":"Piastrelle 80 cm","600 Tile":"Piastrelle 60 cm","Marble":"Marmo","300 Anti-slip Tile":"Piastrelle antiscivolo","Wall-to-wall Carpet":"Moquette","Bedroom":"Camera da letto","Living Room":"Soggiorno","Dining & Kitchen":"Cucina e pranzo","Bathroom":"Bagno","Appliances":"Elettrodomestici","Study & Leisure":"Studio e tempo libero","Double Bed 1.8m":"Letto matrimoniale 180","Double Bed 1.5m":"Letto una piazza e mezza 150","Double Bed":"Letto matrimoniale","Single Bed":"Letto singolo 120","Crib":"Lettino","Nightstand":"Comodino","Wardrobe":"Armadio","Small Wardrobe":"Armadio piccolo","Dresser":"Comò","Desk":"Scrivania","Chair":"Sedia","Bookshelf":"Libreria","Bay Cushion":"Cuscino da finestra","3-Seat Sofa":"Divano 3 posti","Loveseat":"Divano 2 posti","Corner Sofa":"Divano angolare","Armchair":"Poltrona","Beanbag":"Pouf","Coffee Table":"Tavolino","Side Table":"Tavolino laterale","TV Stand":"Mobile TV","Rug":"Tappeto","Shoe Cabinet":"Scarpiera","Entry Cabinet":"Mobile ingresso","Floor Lamp":"Lampada da terra","Plant":"Pianta","Large Plant":"Pianta grande","Dining Table":"Tavolo da pranzo","6-Seat Dining Table":"Tavolo 6 posti","Round Table":"Tavolo rotondo","Dining Chair":"Sedia da pranzo","Kitchen Island":"Isola cucina","Bar Stool":"Sgabello","Kitchen Counter":"Piano cucina","Gas Stove":"Piano cottura","Sink":"Lavello","Fridge":"Frigorifero","Sideboard":"Credenza","Toilet":"WC","Vanity":"Mobile bagno","Double Vanity":"Mobile bagno doppio","Shower":"Doccia","Shower Area":"Zona doccia","Bathtub":"Vasca","Washer":"Lavatrice","Laundry Sink":"Lavatoio","Water Heater":"Scaldabagno","Storage Cabinet":"Mobile contenitore","65\" TV":"TV 65\"","55\" TV":"TV 55\"","French-door Fridge":"Frigorifero doppio","Floor AC":"Condizionatore a colonna","Wall AC":"Condizionatore a parete","Dishwasher":"Lavastoviglie","Oven Tower":"Colonna forno","Dryer":"Asciugatrice","Air Purifier":"Purificatore d'aria","Long Desk":"Scrivania lunga","Office Chair":"Sedia da ufficio","Large Bookshelf":"Libreria grande","Upright Piano":"Pianoforte","Treadmill":"Tapis roulant","Reading Chair":"Poltrona da lettura","Tea Table":"Tavolino da tè","Lounge Chair":"Sedia da relax"};
+const IT = {"* Bay windows are excluded; areas use net inner wall dimensions":"* Superfici calcolate all'interno dei muri, esterni esclusi. Misure indicative.","1 finger orbits · 2 fingers zoom / pan · select furniture to drag it · tap doors to open":"1 dito ruota · 2 dita zoom e spostamento · seleziona un mobile per trascinarlo · tocca le porte per aprirle","1 finger orbits · 2 fingers zoom / pan · tap furniture or floor to edit · tap doors to open":"1 dito ruota · 2 dita zoom e spostamento · tocca mobili o pavimento per modificarli · tocca le porte per aprirle","2D Plan":"Pianta","3BR 2LR 2BA · Interior Design":"Attico con terrazzo a Lecce","3D Scene":"3D","3D engine is still loading or failed to load (three.js needs a network connection)":"Il 3D si sta caricando o non si è caricato: serve la connessione","3D stays in sync with the plan · panel edits apply instantly · T for 2D":"Il 3D segue la pianta · T per tornare alla pianta","<kbd>E</kbd> opens the door ahead · <kbd>Esc</kbd> pauses":"<kbd>E</kbd> apre la porta davanti · <kbd>Esc</kbd> mette in pausa","<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move · mouse looks · <kbd>Shift</kbd> runs":"<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> per muoversi · il mouse guarda · <kbd>Shift</kbd> corre","Bring to front":"Porta davanti","Center":"Centra","Clear":"Svuota","Clear layout":"Svuota","Clear measures":"Cancella misure","Click to add, or drag onto the plan":"Clicca per aggiungere, o trascina sulla pianta","Click to start at the front door":"Clicca per riprendere","Click to view / change flooring":"Clicca per vedere o cambiare il pavimento","Click two points (or drag) to measure · snaps to walls · Shift locks horizontal/vertical · Esc cancels":"Clicca due punti o trascina per misurare · si aggancia ai muri · Esc annulla","Color":"Colore","Could not enter fullscreen":"Schermo intero non disponibile","Cut walls":"Muri tagliati","Delete":"Elimina","Depth":"Profondità","Dims":"Totali","Done":"Fatto","Drag furniture onto the plan · scroll to zoom · drag empty space to pan · T for 3D":"Trascina i mobili sulla pianta · rotella per lo zoom · trascina il vuoto per spostarti · T per il 3D","Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With \"Wall snap\" on, items snap flush to nearby walls.":"Trascina per spostare, il punto in alto per ruotare. Le misure si cambiano dalla barra in basso. Con «Aggancia ai muri» i mobili si accostano alle pareti.","Drag to resize":"Trascina per ridimensionare","Drag to rotate (Shift for free angle)":"Trascina per ruotare (Shift: angolo libero)","Drop it on the floor":"Lascialo sul pavimento","Duplicate":"Duplica","Entry":"Ingresso","Exit fullscreen":"Esci da schermo intero","Exit walk":"Esci dalla camminata","Export image":"Salva immagine","Export plan JSON":"Salva il progetto","File ▾":"File","Fit":"Adatta","Fit to window (F)":"Adatta alla finestra (F)","Floor / Properties":"Pavimento / Proprietà","Floor Plan Designer":"Attico con terrazzo a Lecce","Floor area":"Superficie","Flooring":"Pavimento","Flooring Estimate":"Pavimenti","Footprint":"Ingombro","Full walls":"Muri interi","Fullscreen":"Schermo intero","⛶ Fullscreen":"Schermo intero","Fullscreen is not supported here — in Safari, use \"Add to Home Screen\" to open it fullscreen":"Schermo intero non disponibile su questo browser","Furniture":"Mobili","Furniture in room":"Mobili nella stanza","Grid":"Griglia","Hide library ( [ )":"Nascondi mobili ( [ )","Hide properties ( ] )":"Nascondi proprietà ( ] )","Hold and drag a line, or tap two points · snaps to walls · tap \"Select\" to exit":"Tieni premuto e trascina, o tocca due punti · tocca «Seleziona» per uscire","Import plan":"Apri un progetto","Invalid file format":"File non valido","Iso":"Prospettiva","Joystick moves · drag on screen to look":"Tocca il pavimento per andarci · joystick: su e giù cammini, ai lati giri · trascina per guardare","Joystick moves · drag to look · tap doors to open":"Tocca il pavimento per andarci · joystick: su e giù cammini, ai lati giri · trascina per guardare","Labels":"Nomi","Layout cleared — Undo to restore":"Mobili tolti: con Annulla li ripristini","Left-drag orbits · right-drag pans · scroll zooms · select furniture to drag it · click doors to open":"Sinistro ruota · destro sposta · rotella zoom · seleziona un mobile per trascinarlo · clicca le porte per aprirle","Measure":"Misura","Measure (M)":"Misura (M)","Name":"Nome","Net floor area":"Superficie interna","Night":"Sera","None":"Nessuno","Nothing to undo":"Niente da annullare","Orbit":"Panoramica","Perimeter":"Perimetro","Plan Stats":"Riepilogo","Plan imported":"Progetto aperto","Properties":"Proprietà","Properties ◨":"Proprietà","Redo":"Ripristina","Redo (Ctrl+Shift+Z)":"Ripristina (Ctrl+Shift+Z)","Remove all furniture and appliances (undoable)":"Togli tutti i mobili (si può annullare)","Reset to default":"Ricomincia","Reset to the default design? (undoable)":"Ricominciare da capo? (si può annullare)","Room":"Stanza","Room Areas":"Superfici delle stanze","Rooms":"Stanze","Rooms · click to fly there":"Stanze · clicca per andarci","Rotate":"Ruota","Rotate 90°":"Ruota 90°","Rotation":"Rotazione","Scale":"Scala","Select":"Seleziona","Select / Move (V)":"Seleziona / sposta (V)","Send to back":"Porta dietro","Show library ( [ )":"Mostra mobili ( [ )","Show properties ( ] )":"Mostra proprietà ( ] )","Snap furniture to walls while dragging":"Accosta i mobili ai muri mentre li trascini","Sun":"Sole","Switch 2D / 3D (T)":"Passa da pianta a 3D (T)","Tap doors to open · \"Exit walk\" returns to orbit":"«Esci dalla camminata» per tornare","Tap or drag from the library · 1 finger pans · pinch zooms · bottom bar rotates / duplicates / deletes":"Tocca o trascina dai mobili · 1 dito sposta · pizzica per lo zoom · la barra in basso ruota, duplica, elimina","Tap to start at the front door":"Tocca per riprendere","There is no furniture to clear":"Non ci sono mobili da togliere","Top":"Dall'alto","Undo":"Annulla","Undo (Ctrl+Z)":"Annulla (Ctrl+Z)","WASD moves · mouse looks · Shift runs · E opens doors · Esc pauses":"WASD per muoversi · il mouse guarda · Shift corre · E apre le porte · Esc mette in pausa","Walk":"Cammina","Walk mode":"Camminata","Wall snap":"Aggancia ai muri","Whole home":"Tutta la casa","Width":"Larghezza","Zoom in":"Ingrandisci","Zoom out":"Rimpicciolisci","floor-plan-design":"prova-mobili","incl. 5% waste":"","← Back":"← Indietro","← Back to overview":"← Torna al riepilogo","◧ Library":"Mobili","Master Bedroom":"Camera","Oak Flooring":"Parquet rovere","Walnut Flooring":"Parquet noce","800 Tile":"Piastrelle 80 cm","600 Tile":"Piastrelle 60 cm","Marble":"Marmo","300 Anti-slip Tile":"Piastrelle antiscivolo","Wall-to-wall Carpet":"Moquette","Bedroom":"Camera da letto","Living Room":"Soggiorno","Dining & Kitchen":"Cucina e pranzo","Bathroom":"Bagno","Appliances":"Elettrodomestici","Study & Leisure":"Studio e tempo libero","Double Bed 1.8m":"Letto matrimoniale 180","Double Bed 1.5m":"Letto una piazza e mezza 150","Double Bed":"Letto matrimoniale","Single Bed":"Letto singolo 120","Crib":"Lettino","Nightstand":"Comodino","Wardrobe":"Armadio","Small Wardrobe":"Armadio piccolo","Dresser":"Comò","Desk":"Scrivania","Chair":"Sedia","Bookshelf":"Libreria","Bay Cushion":"Cuscino da finestra","3-Seat Sofa":"Divano 3 posti","Loveseat":"Divano 2 posti","Corner Sofa":"Divano angolare","Armchair":"Poltrona","Beanbag":"Pouf","Coffee Table":"Tavolino","Side Table":"Tavolino laterale","TV Stand":"Mobile TV","Rug":"Tappeto","Shoe Cabinet":"Scarpiera","Entry Cabinet":"Mobile ingresso","Floor Lamp":"Lampada da terra","Plant":"Pianta","Large Plant":"Pianta grande","Dining Table":"Tavolo da pranzo","6-Seat Dining Table":"Tavolo 6 posti","Round Table":"Tavolo rotondo","Dining Chair":"Sedia da pranzo","Kitchen Island":"Isola cucina","Bar Stool":"Sgabello","Kitchen Counter":"Piano cucina","Gas Stove":"Piano cottura","Sink":"Lavello","Fridge":"Frigorifero","Sideboard":"Credenza","Toilet":"WC","Vanity":"Mobile bagno","Double Vanity":"Mobile bagno doppio","Shower":"Doccia","Shower Area":"Zona doccia","Bathtub":"Vasca","Washer":"Lavatrice","Laundry Sink":"Lavatoio","Water Heater":"Scaldabagno","Storage Cabinet":"Mobile contenitore","65\" TV":"TV 65\"","55\" TV":"TV 55\"","French-door Fridge":"Frigorifero doppio","Floor AC":"Condizionatore a colonna","Wall AC":"Condizionatore a parete","Dishwasher":"Lavastoviglie","Oven Tower":"Colonna forno","Dryer":"Asciugatrice","Air Purifier":"Purificatore d'aria","Long Desk":"Scrivania lunga","Office Chair":"Sedia da ufficio","Large Bookshelf":"Libreria grande","Upright Piano":"Pianoforte","Treadmill":"Tapis roulant","Reading Chair":"Poltrona da lettura","Tea Table":"Tavolino da tè","Lounge Chair":"Sedia da relax"};
 const tr = (zh, en) => IT[en] ?? en;
 // 内置的房间 / 材料 / 家具名称存的是中文；英文界面下显示译名，用户自己改过的名称原样显示
 const NAMES_EN = {
@@ -429,7 +681,7 @@ const NAMES_EN = {
   '蒸烤箱高柜':'Oven Tower', '烘干机':'Dryer', '空气净化器':'Air Purifier', '长书桌':'Long Desk', '办公椅':'Office Chair',
   '大书架':'Large Bookshelf', '立式钢琴':'Upright Piano', '跑步机':'Treadmill', '阅读椅':'Reading Chair', '茶桌':'Tea Table', '休闲椅':'Lounge Chair',
 };
-const nm = s => { const e = NAMES_EN[s] ?? s; return IT[e] ?? e; };
+const nm = s => { const e = Object.hasOwn(NAMES_EN, s) ? NAMES_EN[s] : s; return Object.hasOwn(IT, e) ? IT[e] : e; };
 // 静态文案：元素上写 data-en / data-en-title，中文原文首次切换时存进 dataset
 function applyStaticLang(){
   document.documentElement.lang = 'it';
@@ -498,6 +750,7 @@ const LIB = [
   {cat:'书房 · 休闲', items:[
     ['desk','长书桌',1600,700,'#d8c2a2'],['officechair','办公椅',620,620,'#4a4f55'],['bookshelf','大书架',1600,350,'#e2cfb4'],
     ['piano','立式钢琴',1500,600,'#1f1d1b'],['treadmill','跑步机',800,1800,'#3a3a3c'],['armchair','阅读椅',750,800,'#c9a98a']]},
+  {cat:'Su misura', items:[['sumisura','Mobile su misura',1000,500,'#cfc6b8']]},
 ];
 const typeColor = t => { for (const c of LIB) for (const i of c.items) if (i[0]===t) return i[4]; return '#eee'; };
 
@@ -696,10 +949,12 @@ function furnSVG(t,w,d,c){
 
 /* ======================= 渲染 ======================= */
 const NOLABEL = ['plant','floorlamp','sidetable','barstool','beanbag'];
+const TINTE = [[/bagno|wc|w.c|lavand/, '#bfe3dc'], [/sogg|salone|pranzo|studio/, '#f3dfb5'], [/cucin|cott|tinello/, '#f7d2bd'], [/letto|camera/, '#cfe0ee'], [/balcon|verand|terrazz|cortil|portic|piazzal|pensilin|giardin|patio/, '#d3e2be'], [/rip|cantina|deposito|centrale|autoclave|garage|box|locale/, '#e3e0d6']];
+function tinta(r){ const n = String(nm(state.rooms[r.id].name)).toLowerCase(), t = TINTE.find(t => t[0].test(n)); return t ? t[1] : '#eceeea'; }
 function renderRooms(){
   let s = '';
-  ROOMS.forEach(r => s += `<polygon class="room" data-room="${r.id}" points="${r.poly.map(p=>p.join(',')).join(' ')}" fill="url(#m-${state.rooms[r.id].mat})"/>`);
-  const sill = ([a,b,c,d]) => `<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" fill="#e2dacb" stroke="#b9b0a0" stroke-width="1" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
+  ROOMS.forEach(r => { const pts = r.poly.map(p=>p.join(',')).join(' '); s += `<polygon class="room" data-room="${r.id}" points="${pts}" fill="${tinta(r)}"/><polygon points="${pts}" fill="url(#m-${state.rooms[r.id].mat})" opacity=".28" pointer-events="none" style="mix-blend-mode:multiply"/>`; });
+  const sill = ([a,b,c,d]) => `<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" fill="#ffffff" stroke="#9aa4a8" stroke-width="1" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
   DOORS.forEach(d => s += sill(d.rect)); SLIDES.forEach(d => s += sill(d.rect));
   $('#gRooms').innerHTML = s;
 }
@@ -718,8 +973,8 @@ function renderFurn(){
 function renderWalls(){
   $('#gWalls').innerHTML = WALLS.map((w,i) => {
     const [x0,y0,x1,y1,k] = w, id = 'w'+i, dem = state.demolished.includes(id);
-    let fill = k==='b' ? (ui.layers.bearing ? '#b8412c' : '#26241f') : k==='low' ? '#e9e3d8' : k==='e' ? '#8f897d' : '#a7a195';
-    let ex = k==='low' ? 'stroke="#8f897d" stroke-width="1" vector-effect="non-scaling-stroke"' : '';
+    let fill = k==='b' ? (ui.layers.bearing ? '#b8412c' : '#13262e') : k==='low' ? '#eef0ec' : k==='e' ? '#13262e' : '#2b3f48';
+    let ex = k==='low' ? 'stroke="#7a848a" stroke-width="1" vector-effect="non-scaling-stroke"' : '';
     if (dem){ fill = 'rgba(198,91,58,.12)'; ex = 'stroke="#c65b3a" stroke-width="1.2" stroke-dasharray="5 3" vector-effect="non-scaling-stroke"'; }
     return `<rect class="wall" data-wall="${id}" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${fill}" ${ex}/>`;
   }).join('');
@@ -739,7 +994,7 @@ function renderOpenings(){
     const [hx,hy] = d.h, L = d.len, T = 40;
     const ox = hx + d.o[0]*L, oy = hy + d.o[1]*L, cx = hx + d.c[0]*L, cy = hy + d.c[1]*L;
     const sweep = d.o[0]*d.c[1] - d.o[1]*d.c[0] > 0 ? 1 : 0;
-    const col = d.entry ? '#b5653a' : '#3d3a34';
+    const col = d.entry ? '#0d4a5a' : '#3d3a34';
     s += `<polygon points="${hx},${hy} ${ox},${oy} ${ox+d.c[0]*T},${oy+d.c[1]*T} ${hx+d.c[0]*T},${hy+d.c[1]*T}" fill="#fff" stroke="${col}" stroke-width="${d.entry?1.8:1}" vector-effect="non-scaling-stroke"/>`;
     s += `<path d="M${ox} ${oy}A${L} ${L} 0 0 ${sweep} ${cx} ${cy}" fill="none" ${DS} stroke-dasharray="5 3" opacity=".7"/>`;
   });
@@ -751,18 +1006,28 @@ function renderOpenings(){
   $('#gOpen').innerHTML = s;
 }
 
+let autoMis = false;
+function latiStanza(poly){ let b = null;
+  poly.forEach((p, i) => { const q = poly[(i+1)%poly.length], dx = q[0]-p[0], dy = q[1]-p[1], L = Math.hypot(dx, dy); if (L < 1) return;
+    const ux = dx/L, uy = dy/L, a = poly.map(v => v[0]*ux + v[1]*uy), c = poly.map(v => v[1]*ux - v[0]*uy);
+    const w = Math.max(...a) - Math.min(...a), h = Math.max(...c) - Math.min(...c); if (!b || w*h < b[0]*b[1] - 1) b = [w, h]; });
+  return b && {lati: [Math.max(...b)/1000, Math.min(...b)/1000], pieno: area(poly)*1e6 >= .95*b[0]*b[1]}; }
+function renderAuto(){ const g = $('#gAuto'); g.setAttribute('display', autoMis ? 'inline' : 'none');
+  g.innerHTML = !autoMis ? '' : ROOMS.filter(r => r.at).map(r => { const m = latiStanza(r.poly); if (!m) return '';
+    return `<text x="${r.at[0]}" y="${r.at[1]+(ui.layers.labels ? 540 : 80)}" font-size="230" font-weight="700" text-anchor="middle" fill="#0d4a5a" stroke="#fbf9f4" stroke-width="55" paint-order="stroke" stroke-linejoin="round">${m.pieno ? '' : 'max '}${fmt(m.lati[0])} × ${fmt(m.lati[1])} m</text>`; }).join(''); }
 function renderLabels(){
+  renderAuto();
   const g = $('#gLabels');
   g.setAttribute('display', ui.layers.labels ? 'inline' : 'none');
   g.innerHTML = ROOMS.filter(r => r.at).map(r => {
-    const [x,y] = r.at, halo = 'stroke="#fbf9f4" stroke-width="45" paint-order="stroke" stroke-linejoin="round"';
-    return `<text x="${x}" y="${y}" font-size="250" font-weight="600" text-anchor="middle" fill="#2b2824" ${halo}>${esc(nm(state.rooms[r.id].name))}</text>
-      <text x="${x}" y="${y+260}" font-size="175" text-anchor="middle" fill="#7d7366" ${halo}>${fmt(area(r.poly))} m²</text>`;
+    const [x,y] = r.at, halo = 'stroke="rgba(255,255,255,.75)" stroke-width="45" paint-order="stroke" stroke-linejoin="round"';
+    return `<text x="${x}" y="${y}" font-size="250" font-weight="700" text-anchor="middle" fill="#13262e" ${halo}>${esc(nm(state.rooms[r.id].name))}</text>
+      <text x="${x}" y="${y+260}" font-size="175" text-anchor="middle" fill="#44545c" ${halo}>${fmt(area(r.poly))} m²</text>`;
   }).join('');
 }
 
 function renderDims(){
-  const DC = '#7d7160', LS = `stroke="${DC}" stroke-width="1" vector-effect="non-scaling-stroke"`, TK = `stroke="${DC}" stroke-width="2" vector-effect="non-scaling-stroke"`;
+  const DC = '#7a848a', LS = `stroke="${DC}" stroke-width="1" vector-effect="non-scaling-stroke"`, TK = `stroke="${DC}" stroke-width="2" vector-effect="non-scaling-stroke"`;
   const txt = (x,y,v,rot) => `<text x="${x}" y="${y}" font-size="${v<400?140:200}" text-anchor="middle" fill="${DC}" ${rot?`transform="rotate(-90 ${x} ${y})"`:''}>${v}</text>`;
   const chain = (horiz, at, start, segs) => {
     const pts = [start]; segs.forEach(v => pts.push(pts[pts.length-1]+v));
@@ -784,7 +1049,7 @@ function renderGrid(){
 }
 
 function renderZona(){
-  $('#gZona').innerHTML = `<rect x="0" y="-3950" width="25149" height="2750" rx="120" fill="rgba(181,101,58,.05)" stroke="#b5653a" stroke-width="1.2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><text x="180" y="-3620" font-size="230" fill="#b5653a">Mobili da sistemare</text>`;
+  $('#gZona').innerHTML = `<rect x="0" y="-3950" width="25149" height="2750" rx="120" fill="rgba(13,74,90,.05)" stroke="#0d4a5a" stroke-width="1.2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><text x="180" y="-3620" font-size="230" fill="#0d4a5a">Mobili da sistemare</text>`;
 }
 function renderMeasure(){
   renderZona();
@@ -793,13 +1058,13 @@ function renderMeasure(){
     const L = Math.hypot(b.x-a.x, b.y-a.y); if (L < 1) return '';
     let ang = Math.atan2(b.y-a.y, b.x-a.x)*180/Math.PI; if (ang > 90 || ang < -90) ang += 180;
     const mx = (a.x+b.x)/2, my = (a.y+b.y)/2, nx = -(b.y-a.y)/L*5*k, ny = (b.x-a.x)/L*5*k;
-    const col = tmp ? '#2f5d62' : '#b5653a', S = `stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"`;
+    const col = tmp ? '#2f5d62' : '#0d4a5a', S = `stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"`;
     return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${S}/>
       <line x1="${a.x-nx}" y1="${a.y-ny}" x2="${a.x+nx}" y2="${a.y+ny}" ${S}/><line x1="${b.x-nx}" y1="${b.y-ny}" x2="${b.x+nx}" y2="${b.y+ny}" ${S}/>
       <text x="${mx}" y="${my-5*k}" font-size="${fs}" text-anchor="middle" fill="${col}" font-weight="600" transform="rotate(${ang} ${mx} ${my})"
         stroke="#fff" stroke-width="${3.5*k}" paint-order="stroke">${(L/1000).toFixed(2).replace('.', ',')} m</text>`;
   };
-  let s = state.measures.map((m,i) => { const mx = (m.a.x+m.b.x)/2, my = (m.a.y+m.b.y)/2, r = 9*k; return one(m.a,m.b) + `<g data-mdel="${i}" pointer-events="all" style="cursor:pointer"><circle cx="${mx}" cy="${my}" r="${r}" fill="#b5653a" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M${mx-r*.4} ${my-r*.4}L${mx+r*.4} ${my+r*.4}M${mx+r*.4} ${my-r*.4}L${mx-r*.4} ${my+r*.4}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`; }).join('');
+  let s = state.measures.map((m,i) => { const mx = (m.a.x+m.b.x)/2, my = (m.a.y+m.b.y)/2, r = 9*k; return one(m.a,m.b) + `<g data-mdel="${i}" pointer-events="all" style="cursor:pointer"><circle cx="${mx}" cy="${my}" r="${r}" fill="#0d4a5a" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M${mx-r*.4} ${my-r*.4}L${mx+r*.4} ${my+r*.4}M${mx+r*.4} ${my-r*.4}L${mx-r*.4} ${my+r*.4}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`; }).join('');
   if (ui.mA && ui.mCur) s += one(ui.mA, ui.mCur, true);
   if (ui.mA) s += `<circle cx="${ui.mA.x}" cy="${ui.mA.y}" r="${3*k}" fill="#2f5d62"/>`;
   $('#gMeasure').innerHTML = s;
@@ -809,13 +1074,113 @@ function renderMeasure(){
   bm.dataset.n = nM;
 }
 
+const PASSO = 600, ACCOSTO = 100;
+const PIATTI = ['rug','tv','acwall','waterheater','baycushion'];                 // a terra o appesi: non ingombrano
+const SEDUTE = ['chair','barstool','officechair'], PIANI = ['table','roundtable','desk','island','counter','dresser','piano'];
+const APPOGGI = ['stove','ksink','dishwasher','washer','dryer'], BANCHI = ['counter','island'];   // sopra o sotto il piano
+// ci si gira attorno, o sono sanitari: niente misura del passaggio
+const PICCOLI = ['coffeetable','sidetable','nightstand','plant','floorlamp','beanbag','toilet','vanity','shower','bathtub','washer'].concat(SEDUTE);
+const coppia = (a, b, X, Y) => (X.includes(a.type) && Y.includes(b.type)) || (X.includes(b.type) && Y.includes(a.type));
+const insieme = (a, b) => coppia(a, b, SEDUTE, PIANI) || coppia(a, b, APPOGGI, BANCHI);   // sedia sotto il tavolo, lavello sul banco, lavastoviglie sotto
+function angoli(f, m = 0){
+  const a = f.rot*Math.PI/180, c = Math.cos(a), s = Math.sin(a), h = Math.max(f.w/2 - m, 1), k = Math.max(f.d/2 - m, 1);
+  return [[-h,-k],[h,-k],[h,k],[-h,k]].map(([x, y]) => [f.cx + x*c - y*s, f.cy + x*s + y*c]);
+}
+const rettPoli = r => [[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]];
+function siToccano(P, Q){
+  for (const poly of [P, Q]) for (let i = 0; i < poly.length; i++){
+    const p = poly[i], q = poly[(i+1)%poly.length], nx = q[1]-p[1], ny = p[0]-q[0];
+    if (Math.hypot(nx, ny) < 1e-6) continue;
+    const a = P.map(v => v[0]*nx + v[1]*ny), b = Q.map(v => v[0]*nx + v[1]*ny);
+    if (Math.max(...a) <= Math.min(...b) || Math.max(...b) <= Math.min(...a)) return false;
+  }
+  return true;
+}
+function puntoLato(p, a, b){
+  const dx = b[0]-a[0], dy = b[1]-a[1], L = dx*dx + dy*dy, t = L ? Math.max(0, Math.min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/L)) : 0, q = [a[0]+t*dx, a[1]+t*dy];
+  return {d: Math.hypot(p[0]-q[0], p[1]-q[1]), a: p, b: q};
+}
+function distanza(P, Q){
+  if (siToccano(P, Q)) return {d: 0};
+  let m = {d: Infinity};
+  for (const [A, B] of [[P, Q], [Q, P]]) for (const p of A) for (let i = 0; i < B.length; i++){ const r = puntoLato(p, B[i], B[(i+1)%B.length]); if (r.d < m.d) m = r; }
+  return m;
+}
+let MURI = [];   // muri e finestre in piedi: si rifa' a ogni controllo, i muri demoliti (pagine con l'attrezzo Muri) non contano
+const ZONE_PORTE = [];
+DOORS.concat(SLIDES).forEach(d => {
+  const r = d.rect, vert = (r[2]-r[0]) < (r[3]-r[1]);
+  const nome = d.len ? 'una porta' : 'una portafinestra o porta scorrevole';
+  ZONE_PORTE.push({nome, z: rettPoli(vert ? [r[0]-PASSO, r[1], r[2]+PASSO, r[3]] : [r[0], r[1]-PASSO, r[2], r[3]+PASSO])});
+  if (d.len && Math.abs(d.c[0]*d.o[1] - d.c[1]*d.o[0]) > .5){
+    const z = [d.h];
+    for (let i = 0; i <= 8; i++){ const a = i*Math.PI/16; z.push([d.h[0] + d.len*(d.c[0]*Math.cos(a) + d.o[0]*Math.sin(a)), d.h[1] + d.len*(d.c[1]*Math.cos(a) + d.o[1]*Math.sin(a))]); }
+    ZONE_PORTE.push({nome, z});
+  }
+});
+function muroInMezzo(a, b){
+  for (let t = .1; t < .95; t += .1){ const x = a[0] + (b[0]-a[0])*t, y = a[1] + (b[1]-a[1])*t; if (MURI.some(r => x > r[0]+1 && x < r[2]-1 && y > r[1]+1 && y < r[3]-1)) return true; }
+  return false;
+}
+function controlla(){
+  MURI = WALLS.filter((w, i) => !state.demolished.includes('w' + i)).concat(WINS);
+  const out = new Map(), nota = (f, grave, testo, seg) => { if (!out.has(f.id)) out.set(f.id, []); out.get(f.id).push({grave, testo, seg}); };
+  // i mobili ancora sopra la casa, nella zona «Mobili da sistemare», non si controllano
+  const S = state.furniture.filter(f => !PIATTI.includes(f.type) && f.cy + aabb(f).hh > 0).map(f => ({f, p: angoli(f, 15), b: aabb(f)}));
+  const vicino = (o, r, m) => !(r[2] < o.f.cx-o.b.hw-m || r[0] > o.f.cx+o.b.hw+m || r[3] < o.f.cy-o.b.hh-m || r[1] > o.f.cy+o.b.hh+m);
+  S.forEach(o => {
+    if (MURI.some(r => vicino(o, r, 0) && siToccano(o.p, rettPoli(r)))) nota(o.f, true, 'attraversa un muro');
+    const porta = ZONE_PORTE.find(z => siToccano(o.p, z.z)); if (porta) nota(o.f, false, 'è davanti a ' + porta.nome);
+  });
+  S.forEach((a, i) => S.slice(i + 1).forEach(b => {
+    if (insieme(a.f, b.f) || !siToccano(a.p, b.p)) return;
+    nota(a.f, true, 'si sovrappone a «' + nm(b.f.name) + '»'); nota(b.f, true, 'si sovrappone a «' + nm(a.f.name) + '»');
+  }));
+  const sel = ui.sel?.kind === 'furn' && S.find(o => o.f.id === ui.sel.id);
+  if (sel && !PICCOLI.includes(sel.f.type) && !(out.get(sel.f.id) || []).some(n => n.grave)){
+    const P = angoli(sel.f); let m = null;
+    const prova = (Q, chi) => { const r = distanza(P, Q); if (r.d > ACCOSTO && r.d < PASSO && (!m || r.d < m.d) && !muroInMezzo(r.a, r.b)) m = {d: r.d, a: r.a, b: r.b, chi}; };
+    MURI.forEach(r => { if (vicino(sel, r, PASSO)) prova(rettPoli(r), null); });
+    S.forEach(o => { if (o !== sel && !PICCOLI.includes(o.f.type) && !insieme(sel.f, o.f)) prova(angoli(o.f), o.f); });
+    if (m) nota(sel.f, false, `passaggio di ${Math.round(m.d/10)} cm fino ${m.chi ? 'a «' + nm(m.chi.name) + '»' : 'al muro'}: comodo da ${PASSO/10}`, [m.a, m.b]);
+  }
+  return out;
+}
+function renderUrti(){
+  const g = $('#gUrti'), U = ui.layers.furn && !window.urtiSpenti?.() ? controlla() : new Map(), k = 1/view.s; let s = '';
+  U.forEach((note, id) => {
+    const f = getF(id), grave = note.some(n => n.grave), col = grave ? '#c62828' : '#b26a00';
+    s += `<rect transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})" x="${-f.w/2}" y="${-f.d/2}" width="${f.w}" height="${f.d}" rx="30" fill="${grave ? 'rgba(198,40,40,.16)' : 'rgba(178,106,0,.14)'}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+    note.filter(n => n.seg).forEach(n => { const [a, b] = n.seg;
+      s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${a[0]}" cy="${a[1]}" r="${4*k}" fill="${col}"/><circle cx="${b[0]}" cy="${b[1]}" r="${4*k}" fill="${col}"/>`; });
+  });
+  g.innerHTML = s;
+  // la riga e' anche l'elenco «da controllare»: toccandola si seleziona il prossimo mobile con un avviso, in pianta e in 3D
+  const bar = $('#barUrti'), mie = ui.sel?.kind === 'furn' && U.get(ui.sel.id);
+  const t = mie ? nm(getF(ui.sel.id).name) + ': ' + mie.map(n => n.testo).join('; ') + (U.size > 1 ? ` · tocca qui per il prossimo (${U.size})` : '')
+    : U.size === 1 ? '1 mobile da controllare: tocca qui per vederlo' : U.size ? U.size + ' mobili da controllare: tocca qui per vederli uno alla volta' : '';
+  if (bar.textContent !== t) bar.textContent = t;
+  bar.classList.toggle('show', !!t);
+  bar.classList.toggle('grave', mie ? mie.some(n => n.grave) : [...U.values()].some(note => note.some(n => n.grave)));
+  ultimiUrti = U;
+  window.urti3D?.();
+}
+let ultimiUrti = new Map();
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('#barUrti')) return;
+  const ids = [...ultimiUrti.keys()]; if (!ids.length) return;
+  const i = ui.sel?.kind === 'furn' ? ids.indexOf(ui.sel.id) : -1;
+  if (i >= 0 && ids.length === 1) return;
+  select({kind: 'furn', id: ids[(i + 1) % ids.length]});
+});
 function renderSel(){
+  renderUrti();
   const k = 1/view.s; let s = '';
   if (ui.sel?.kind === 'furn'){
     const f = getF(ui.sel.id);
     if (f){
       // 触屏上手柄更大、离家具更远，并各带一圈透明的大热区
-      const p = 5*k, A = 'stroke="#b5653a" vector-effect="non-scaling-stroke"', hs = COARSE ? 1.7 : 1, ro = (COARSE ? 40 : 26)*k, hit = (COARSE ? 24 : 11)*k;
+      const p = 5*k, A = 'stroke="#0d4a5a" vector-effect="non-scaling-stroke"', hs = COARSE ? 1.7 : 1, ro = (COARSE ? 40 : 26)*k, hit = (COARSE ? 24 : 11)*k;
       const sx = f.w/2+p, sy = f.d/2+p;
       s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">
         <rect x="${-f.w/2-p}" y="${-f.d/2-p}" width="${f.w+2*p}" height="${f.d+2*p}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>
@@ -824,12 +1189,12 @@ function renderSel(){
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${6*hs*k}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动旋转（Shift 自由角度）','Drag to rotate (Shift for free angle)')}</title></circle>
       </g>`;
       const {hh} = aabb(f);
-      s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#b5653a" font-weight="600" pointer-events="none"
+      s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#0d4a5a" font-weight="600" pointer-events="none"
         stroke="#fff" stroke-width="${3*k}" paint-order="stroke">${f.w} × ${f.d}</text>`;
     }
   } else if (ui.sel?.kind === 'room'){
     const r = ROOMS.find(r => r.id === ui.sel.id);
-    s += `<polygon points="${r.poly.map(p=>p.join(',')).join(' ')}" fill="rgba(181,101,58,.08)" stroke="#b5653a" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
+    s += `<polygon points="${r.poly.map(p=>p.join(',')).join(' ')}" fill="rgba(13,74,90,.08)" stroke="#0d4a5a" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
   }
   $('#gSel').innerHTML = s;
 }
@@ -909,11 +1274,12 @@ function renderFab(){
   const fab = $('#fab'), f = ui.sel?.kind === 'furn' && getF(ui.sel.id), r = ui.sel?.kind === 'room' && ROOMS.find(r => r.id === ui.sel.id);
   if (!f && !r){ fab.classList.remove('show'); return; }
   fab.innerHTML = f
-    ? `<span class="name">${esc(nm(f.name))}</span><label class="dim">L <input type="number" data-dim="w" value="${Math.round(f.w/10)}" min="5" max="1500" step="1"></label><label class="dim">P <input type="number" data-dim="d" value="${Math.round(f.d/10)}" min="5" max="1500" step="1"> cm</label><button class="btn" data-a="rotL" title="Ruota" aria-label="Ruota">↺</button><button class="btn" data-a="rotR" title="Ruota" aria-label="Ruota">↻</button>
+    ? `${f.type === 'sumisura' ? `<input class="nomeLibero" data-nome maxlength="40" value="${esc(f.name)}" placeholder="Scrivi il nome del mobile" aria-label="Nome del mobile">` : ''}<span class="name">${esc(nm(f.name))}</span><label class="dim">L <input type="number" data-dim="w" value="${Math.round(f.w/10)}" min="5" max="1500" step="1"></label><label class="dim">P <input type="number" data-dim="d" value="${Math.round(f.d/10)}" min="5" max="1500" step="1"> cm</label><button class="btn" data-a="rotL" title="Ruota" aria-label="Ruota">↺</button><button class="btn" data-a="rotR" title="Ruota" aria-label="Ruota">↻</button>
        <button class="btn" data-a="dup" title="Duplica" aria-label="Duplica">⧉</button><button class="btn danger" data-a="del" title="Elimina" aria-label="Elimina">✕</button><button class="btn" data-a="done" title="Fatto" aria-label="Fatto">✓</button>${['toilet','bathtub','shower','ksink','stove','plant','tv'].includes(f.type) ? '' : '<div class="pal"><button data-col="#f4f1ea" title="Bianco" aria-label="Bianco" style="background:#f4f1ea"></button><button data-col="#d9c7a8" title="Sabbia" aria-label="Sabbia" style="background:#d9c7a8"></button><button data-col="#b98f5e" title="Rovere" aria-label="Rovere" style="background:#b98f5e"></button><button data-col="#6f4e37" title="Noce" aria-label="Noce" style="background:#6f4e37"></button><button data-col="#a9adb0" title="Grigio" aria-label="Grigio" style="background:#a9adb0"></button><button data-col="#3f4347" title="Antracite" aria-label="Antracite" style="background:#3f4347"></button><button data-col="#9db09a" title="Salvia" aria-label="Salvia" style="background:#9db09a"></button><button data-col="#3f6f8f" title="Blu Ionio" aria-label="Blu Ionio" style="background:#3f6f8f"></button><button data-col="#b5653a" title="Terracotta" aria-label="Terracotta" style="background:#b5653a"></button><button data-col="#e0b84c" title="Giallo" aria-label="Giallo" style="background:#e0b84c"></button></div>'}`
     : `<span class="name">${esc(nm(state.rooms[r.id].name))}</span><button class="btn narrow-only" data-a="prop">${tr('地面 / 属性','Floor / Properties')}</button><button class="btn" data-a="done">${tr('完成','Done')}</button>`;
   fab.classList.add('show');
   if (f) fab.querySelectorAll('[data-dim]').forEach(i => i.onchange = () => { const v = parseFloat(i.value); if (!(v >= 5 && v <= 1500)) { i.value = Math.round(f[i.dataset.dim]/10); return; } mutate(() => { const g = getF(f.id); if (g) g[i.dataset.dim] = Math.round(v*10); }); });
+  if (f) fab.querySelectorAll('[data-nome]').forEach(i => { i.oninput = () => { const g = getF(f.id); if (g){ g.name = i.value.trim().slice(0, 40) || 'Mobile su misura'; save(); } }; i.onchange = () => { const v = i.value.trim().slice(0, 40) || 'Mobile su misura'; mutate(() => { const g = getF(f.id); if (g) g.name = v; }); }; });
   if (f) fab.querySelectorAll('[data-col]').forEach(b => { b.classList.toggle('on', b.dataset.col === f.color); b.onclick = () => mutate(() => { const g = getF(f.id); if (g) g.color = b.dataset.col; }); });
   fab.querySelectorAll('[data-a]').forEach(b => b.onclick = () => ({
     rotL:() => rotateSel(-90), rotR:() => rotateSel(90), dup:duplicateSel, del:deleteSel,
@@ -1056,6 +1422,7 @@ function addItem(it, x, y){
   ui.sel = {kind:'furn', id:f.id};
   mutate(() => type==='rug' ? state.furniture.unshift(f) : state.furniture.push(f));
   toast(tr(`已添加「${name}」${w}×${d}`, `Aggiunto «${nm(name)}» ${w}×${d}`));
+  if (type === 'sumisura') setTimeout(() => { const i = $('#fab [data-nome]'); if (i){ i.focus(); i.select(); } }, 50);
 }
 function toggleWall(id){
   const w = WALLS[+id.slice(1)];
@@ -1363,10 +1730,10 @@ function exportPNG(){
   const clone = svg.cloneNode(true), W = 3200, H = Math.round(W*BOUNDS.h/BOUNDS.w);
   clone.setAttribute('viewBox', `${BOUNDS.x} ${BOUNDS.y} ${BOUNDS.w} ${BOUNDS.h}`);
   clone.setAttribute('width', W); clone.setAttribute('height', H);
-  clone.querySelector('#gSel').innerHTML = ''; clone.querySelector('#gZona').innerHTML = ''; clone.querySelectorAll('[data-mdel]').forEach(n => n.remove());
-  clone.querySelector('#gGrid').innerHTML = `<rect x="-20000" y="-20000" width="55000" height="55000" fill="${ui.layers.grid?'url(#grid)':'#f7f4ee'}"/>`;
+  clone.querySelector('#gSel').innerHTML = ''; clone.querySelector('#gZona').innerHTML = ''; clone.querySelector('#gUrti').innerHTML = ''; clone.querySelectorAll('[data-mdel]').forEach(n => n.remove());
+  clone.querySelector('#gGrid').innerHTML = `<rect x="-20000" y="-20000" width="55000" height="55000" fill="${ui.layers.grid?'url(#grid)':'#ffffff'}"/>`;
   const bg = document.createElementNS('http://www.w3.org/2000/svg','rect');
-  Object.entries({x:-20000,y:-20000,width:55000,height:55000,fill:'#f7f4ee'}).forEach(([k,v]) => bg.setAttribute(k,v));
+  Object.entries({x:-20000,y:-20000,width:55000,height:55000,fill:'#ffffff'}).forEach(([k,v]) => bg.setAttribute(k,v));
   clone.insertBefore(bg, clone.querySelector('#gGrid'));
   const img = new Image();
   img.onload = () => {
@@ -1409,6 +1776,7 @@ document.querySelectorAll('#layers .btn').forEach(b => b.onclick = () => {
   if (k === 'dims') $('#gDims').setAttribute('display', ui.layers.dims ? 'inline' : 'none');
   else if (k !== 'wallSnap') renderAll();
 });
+$('#autoMis').onclick = () => { autoMis = !autoMis; const b = $('#autoMis'); b.classList.toggle('on', autoMis); b.setAttribute('aria-pressed', autoMis); renderAuto(); };
 $('#zoomIn').onclick = () => zoomCenter(1.25);
 $('#zoomOut').onclick = () => zoomCenter(.8);
 $('#fit').onclick = fitView;
@@ -1430,7 +1798,7 @@ function toggleFullscreen(){
 }
 function syncFullscreen(){
   const on = !!fsEl(), b = $('#fullscreen');
-  b.textContent = '⛶ ' + (on ? tr('退出全屏', 'Exit fullscreen') : tr('全屏', 'Fullscreen'));
+  b.textContent = (on ? tr('退出全屏', 'Exit fullscreen') : tr('全屏', 'Fullscreen'));
   b.title = (on ? tr('退出全屏', 'Exit fullscreen') : tr('全屏', 'Fullscreen')) + ' (Shift+F)';
 }
 $('#fullscreen').onclick = toggleFullscreen;
@@ -1552,7 +1920,7 @@ function init(){
     ao.addPass(sp); ao.addPass(new OutputPass()); ao.setSize(SW(), SH());
   } catch (e) { spegniAO('Occlusione ambientale non attiva', e); } }
   glassMat = new THREE.MeshPhysicalMaterial({color:0xcfe6ef, roughness:.05, transparent:true, opacity:.28, depthWrite:false, side:THREE.DoubleSide});
-  wallMat = mat('#ffffff', {roughness:.95, emissive:'#ffffff', emissiveIntensity:.18}); capMat = mat('#34312d', {roughness:.9}); frameMat = mat('#5d6166', {roughness:.5, metalness:.4});
+  wallMat = mat('#ffffff', {roughness:.95, emissive:'#ffffff', emissiveIntensity:.18}); capMat = mat('#13262e', {roughness:.9}); frameMat = mat('#5d6166', {roughness:.5, metalness:.4});
 
   archFloor = new THREE.Group(); archUp = new THREE.Group(); furnG = new THREE.Group(); labelG = new THREE.Group(); lampG = new THREE.Group();
   scene.add(archFloor, archUp, furnG, labelG, lampG);
@@ -1584,7 +1952,7 @@ function init(){
     const f = getF(fdrag.id), g = groundAt(e.clientX, e.clientY); if (!f || !g) return;
     fdrag.moved = true; cv.style.cursor = 'grabbing';
     [f.cx, f.cy] = snapMove(f, g.x - fdrag.ox, g.y - fdrag.oy);
-    furnG.children.find(o => o.userData.fid === f.id)?.position.set(wx(f.cx), 0, wz(f.cy));   // 拖动中只挪模型，松手再整体同步
+    furnG.children.find(o => o.userData.fid === f.id)?.position.set(wx(f.cx), 0, wz(f.cy)); furnG.children.forEach(o => { if (o.userData.urto && o.userData.fid === f.id) o.visible = false; });   // 拖动中只挪模型，松手再整体同步
   });
   const endF = e => {
     if (!fdrag || e.pointerId !== fdrag.pid) return;
@@ -2371,7 +2739,7 @@ function buildArch(){
 function buildFurn(){
   clearGroup(furnG);
   state.furniture.forEach(f => furnG.add(buildFurniture(f)));
-  furnG.visible = opt.furn; selKey = null; applyGrow();
+  furnG.visible = opt.furn; selKey = null; applyGrow(); urti3D();
 }
 
 function buildLabels(){
@@ -2416,7 +2784,7 @@ function applyLight(){
   sun.color.setHSL(.09, .5 + warm*.4, .92 - warm*.12);
   sun.intensity = opt.night ? .05 : 1.4 + Math.sin(Math.PI*t)*1.6;
   hemi.intensity = opt.night ? .12 : 1.1;
-  scene.background = new THREE.Color(opt.night ? 0x1c2130 : 0xf7f4ee);
+  scene.background = new THREE.Color(opt.night ? 0x1c2130 : 0xf4f5f3);
   ground.material.color.set(opt.night ? 0x2a2e38 : 0xf2eee7);
   lampG.children.forEach(o => { if (o.isPointLight) o.intensity = opt.night ? 6 : 0; else o.material.emissiveIntensity = opt.night ? 2 : .3; });
   renderer.toneMappingExposure = opt.night ? 1.25 : 1.05; wallMat.emissiveIntensity = opt.night ? .02 : .18;
@@ -2542,7 +2910,7 @@ function updateSel(){
     selKey = key;
     if (selHelper){ scene.remove(selHelper); selHelper.geometry.dispose(); selHelper = null; }
     const g = key && furnG.children.find(g => g.userData.fid === key);
-    if (g){ selHelper = new THREE.BoxHelper(g, 0xb5653a); scene.add(selHelper); }
+    if (g){ selHelper = new THREE.BoxHelper(g, 0x0d4a5a); scene.add(selHelper); }
   }
   if (selHelper) selHelper.update();
 }
@@ -2597,7 +2965,7 @@ function iniziaMappa(){
   if (opt.furn) state.furniture.forEach(f => { const a = aabb(f); rett([f.cx-a.hw, f.cy-a.hh, f.cx+a.hw, f.cy+a.hh], '#d6c8b4'); });
   WALLS.forEach(q => rett(q, q[4] === 'low' ? '#a39a8c' : '#3f3a33'));
   WINS.forEach(q => rett(q, '#6fa8c7'));
-  DOORS.concat(SLIDES).forEach(d => rett(d.rect, '#b5653a'));
+  DOORS.concat(SLIDES).forEach(d => rett(d.rect, '#0d4a5a'));
   box.style.display = 'block'; disegnaMappa();
 }
 function fineMappa(){
@@ -2612,8 +2980,8 @@ function disegnaMappa(){
   const x = (camera.position.x*1000 + OX)*mappaK, y = (camera.position.z*1000 + OY)*mappaK, d = new THREE.Vector3();
   camera.getWorldDirection(d);
   const a = Math.atan2(d.z, d.x);
-  g.fillStyle = 'rgba(181,101,58,.35)'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 34, a - .6, a + .6); g.closePath(); g.fill();
-  g.fillStyle = '#b5653a'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(13,74,90,.35)'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 34, a - .6, a + .6); g.closePath(); g.fill();
+  g.fillStyle = '#0d4a5a'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.stroke();
   const px = camera.position.x*1000 + OX, py = camera.position.z*1000 + OY, qui = ROOMS.find(s => dentroStanza(px, py, s.poly));
   const nome = qui ? nm(state.rooms[qui.id].name) : '', e = box.querySelector('span');
   if (e.textContent !== nome) e.textContent = nome;
@@ -2722,7 +3090,7 @@ function bindUI(){
   document.querySelectorAll('[data-cut]').forEach(b => b.onclick = () => { if (opt.mode === 'walk') return; opt.cut = +b.dataset.cut; syncCutBtns(); sync(); });
   document.querySelectorAll('#toggles3d .btn').forEach(b => b.onclick = () => {
     const k = b.dataset.t; opt[k] = !opt[k]; b.classList.toggle('on', opt[k]);
-    if (k === 'furn'){ furnG.visible = opt.furn; if (!opt.furn && ui.sel?.kind === 'furn') window.select(null); }
+    if (k === 'furn'){ furnG.visible = opt.furn; if (!opt.furn && ui.sel?.kind === 'furn') window.select(null); renderSel(); }
     if (k === 'labels') showLabels(opt.labels && opt.mode === 'orbit' && !anim);
     if (k === 'night') applyLight();
   });
@@ -2746,10 +3114,30 @@ function loop(){
   labelRenderer.render(scene, camera);
 }
 
-function shot(){ const a = document.createElement('a'); a.download = tr('户型装修方案', 'floor-plan-design') + '-3D.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click(); }
+function shotVero(){ const a = document.createElement('a'); a.download = tr('户型装修方案', 'floor-plan-design') + '-3D.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click(); }
 
 function relang(){ syncWalkTexts(); if (inited) buildLabels(); }
 
+function urti3D(){
+  if (!inited) return;
+  const via = []; furnG.traverse(o => { if (o.userData.urto) via.push(o); });
+  via.forEach(o => { o.removeFromParent(); o.geometry.dispose(); o.material.dispose(); });
+  const metti = (o, id) => { o.userData.urto = true; o.userData.fid = id; o.raycast = () => {}; furnG.add(o); };
+  ultimiUrti.forEach((note, id) => {
+    const f = getF(id); if (!f) return;
+    const col = note.some(n => n.grave) ? 0xc62828 : 0xb26a00;
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(M(f.w) + .24, M(f.d) + .24), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .7, depthWrite: false}));
+    s.rotation.set(-Math.PI/2, 0, -f.rot*Math.PI/180); s.position.set(wx(f.cx), .02, wz(f.cy)); metti(s, id);
+    note.filter(n => n.seg).forEach(n => {
+      const [a, b] = n.seg, r = new THREE.Mesh(new THREE.BoxGeometry(M(Math.hypot(b[0]-a[0], b[1]-a[1])), .03, .05), new THREE.MeshBasicMaterial({color: col}));
+      r.position.set(wx((a[0]+b[0])/2), .03, wz((a[1]+b[1])/2)); r.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); metti(r, id);
+    });
+  });
+}
+window.urti3D = urti3D;
+window.urtiSpenti = () => active && !opt.furn;   // in 3D con i mobili spenti la riga tace: toccandola si selezionerebbe un mobile invisibile
+function shot(){ const via = []; furnG.traverse(o => { if (o.userData.urto && o.visible){ o.visible = false; via.push(o); } });
+  disegna(); shotVero(); via.forEach(o => o.visible = true); disegna(); }
 window.View3D = {enter, exit, relang, sync:() => sync(), shot, groundAt, flyToRoom:id => active && !anim && flyToRoom(id), walking:() => active && opt.mode === 'walk'};
 </script>
 </body>
